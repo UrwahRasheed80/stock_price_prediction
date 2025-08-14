@@ -1,22 +1,26 @@
-📈 Stock Price Prediction using Machine Learning
-This project predicts the next day's closing price of a stock using historical stock market data from Yahoo Finance.
-It is implemented in Python and can be run easily on Google Colab or any Python environment.
+# 📈 Stock Price Prediction using Machine Learning
 
-🚀 Features
-Fetches stock data using the yfinance library.
+This project predicts the **next day's closing price** of a stock using historical stock market data.  
+The implementation is done in **Google Colab** using Python and popular data science libraries.
 
-Uses Open, High, Low, and Volume as features to predict the Close price.
+---
 
-Implements Linear Regression for prediction.
+## 🚀 Features
+- Fetches **historical stock data** from Yahoo Finance
+- Uses **Open, High, Low, Close, and Volume** as features
+- Implements **Linear Regression** and **Random Forest** models
+- Visualizes **actual vs predicted** prices
+- Can be adapted for **any stock symbol**
 
-Visualizes the actual vs predicted prices with Matplotlib.
+---
 
-Beginner-friendly step-by-step implementation.
+## 📂 Dataset
+The dataset is fetched directly from [Yahoo Finance](https://finance.yahoo.com/) using the `yfinance` library.
 
-📂 Project Structure
-bash
-Copy
-Edit
+Example:
+```python
+import yfinance as yf
+
 📁 StockPricePrediction
 │── stock_price_prediction.ipynb   # Main Notebook
 │── README.md                       # Project Documentation
@@ -27,26 +31,10 @@ Graph: Predicted vs Actual Close Prices
 
 🛠 Installation
 1️⃣ Clone Repository
-bash
-Copy
-Edit
-git clone https://github.com/yourusername/StockPricePrediction.git
-cd StockPricePrediction
-2️⃣ Install Dependencies
-bash
-Copy
-Edit
-pip install -r requirements.txt
-requirements.txt
 
-nginx
-Copy
-Edit
-yfinance
-pandas
-numpy
-scikit-learn
-matplotlib
+git clone https://github.com/UrwahRasheed80/stock_price_prediction.git
+cd stock_price_prediction
+
 ▶ How to Run in Google Colab
 Open Google Colab
 
@@ -82,14 +70,14 @@ y = data['Close']
 # Split
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
-# Train
+## Train
 model = LinearRegression()
 model.fit(X_train, y_train)
 
-# Predict
+## Predict
 predictions = model.predict(X_test)
 
-# Plot
+## Plot
 plt.plot(y_test.values, label="Actual")
 plt.plot(predictions, label="Predicted")
 plt.legend()
